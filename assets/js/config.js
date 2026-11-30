@@ -4,7 +4,7 @@
 const HND = {
   siteName: "HistoriaNavalDigital",
   siteTagline: "Historia naval al alcance de todos",
-  version: "0.3",
+  version: "0.5",
 
   navItems: [
     { id: "inicio", label: "Inicio", href: "index.html", icon: "🏠" },
@@ -28,6 +28,7 @@ const HND = {
       { label: "Buscar en el archivo", href: "buscar.html" },
       { label: "Glosario naval", href: "glosario.html" },
       { label: "Comparar buques", href: "comparar.html" },
+      { label: "Observatorio naval", href: "observatorio.html" },
       { label: "Mapa naval", href: "mapa.html" },
       { label: "Favoritos", href: "favoritos.html" },
       { label: "Fuentes y Bibliografía", href: "fuentes.html" },
