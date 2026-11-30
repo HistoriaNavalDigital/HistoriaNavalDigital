@@ -19,7 +19,7 @@ const HomePage = {
       this.renderStats(allShips, nations, eras, conflicts);
       const collections=await DataLoader.load("collections.json");
       document.getElementById("home-collections").innerHTML=collections.map(c=>Archive.collectionCard(c)).join("");
-      document.getElementById("recent-content").innerHTML=allShips.filter(s=>s.editorialUpdated).slice(0,3).map(s=>`<a href="buque.html?id=${s.id}"><span class="eyebrow">Ficha ampliada · ${Utils.formatDate(s.editorialUpdated)}</span><strong>${Utils.escapeHtml(s.name)}</strong><span>${Utils.escapeHtml(s.role)} →</span></a>`).join("");
+      document.getElementById("recent-content").innerHTML=allShips.filter(s=>s.editorialUpdated).sort((a,b)=>b.editorialUpdated.localeCompare(a.editorialUpdated)).slice(0,3).map(s=>`<a href="buque.html?id=${s.id}"><span class="eyebrow">Ficha ampliada · ${Utils.formatDate(s.editorialUpdated)}</span><strong>${Utils.escapeHtml(s.name)}</strong><span>${Utils.escapeHtml(s.role)} →</span></a>`).join("");
       this.renderFeaturedShips(featured);
       this.renderEphemerides(ephemerides);
     } catch (err) {

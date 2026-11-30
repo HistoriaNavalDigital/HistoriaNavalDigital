@@ -4,7 +4,7 @@
 const HND = {
   siteName: "HistoriaNavalDigital",
   siteTagline: "Historia naval al alcance de todos",
-  version: "0.5",
+  version: "0.6",
 
   navItems: [
     { id: "inicio", label: "Inicio", href: "index.html", icon: "🏠" },
