@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora la composición del archivo naval por nación, tipo y década de entrada en servicio.">
+  <meta name="base-path" content="">
+  <title>Observatorio naval — Historia Naval Digital</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Observatorio naval — Historia Naval Digital">
+  <meta property="og:description" content="Estadísticas interactivas del catálogo histórico.">
+  <meta property="og:image" content="https://historianavaldigital.github.io/HistoriaNavalDigital/assets/images/archive/bismarck-archive-2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <div id="site-header"></div>
+
+  <main id="main-content" class="site-main"><div class="page-layout page-layout--full"><div class="page-content"><header class="observatory-heading"><span class="hero-kicker">Archivo naval · Exploración de datos</span><h1>Observatorio de flotas</h1><p>Explora los buques documentados según su nación, tipo y década de entrada en servicio. Las cifras describen nuestro catálogo, no el tamaño real de las flotas históricas.</p></header><section class="observatory-controls" aria-label="Filtros del observatorio"><label for="obs-nation">Nación<select id="obs-nation" class="filter-select"><option value="">Todas</option></select></label><label for="obs-type">Tipo de buque<select id="obs-type" class="filter-select"><option value="">Todos</option></select></label><button id="obs-reset" class="btn btn-outline" type="button">Restablecer</button></section><p id="obs-count" role="status"></p><div id="obs-results"></div><noscript>Activa JavaScript para explorar las estadísticas. <a href="buques.html">Consultar catálogo</a>.</noscript></div></div></main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/features.js"></script>
+  <script src="assets/js/data-loader.js"></script>
+  <script src="assets/js/archive.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/pages/observatory.js"></script>
+</body>
+</html>
