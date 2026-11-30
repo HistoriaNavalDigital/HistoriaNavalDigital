@@ -78,3 +78,7 @@ El observatorio cuenta registros del catálogo por nación, tipo y década de en
 ## Versión 0.6: estabilidad y auditoría
 
 Se corrigen estados de imágenes fallidas, textos alternativos de marcadores pendientes, fechas finales desconocidas y navegación desde el observatorio. Se incorpora este último al sitemap. La auditoría documental conserva los 80 registros y 82 recursos multimedia: 18 fichas todavía requieren fotografía verificada. Los cuatro PNG antiguos de eras superan 2 MB cada uno; no se sustituyen ni recomprimen sin comprobar su uso y procedencia. La revisión histórica individual, de licencias, enlaces externos y visual en navegador sigue pendiente. No se afirma que las fotografías estén verificadas únicamente porque existan sus archivos.
+
+### Estabilidad visual 0.6.1
+
+Se conservan proporciones en fichas y galerías, se mejora el foco de teclado y el menú móvil, se respeta la preferencia de movimiento reducido y se añade estilo de impresión. Las peticiones independientes de la ficha se realizan en paralelo y se corrige la ruta de la imagen social en fichas permanentes. No se han medido tiempos reales de carga ni realizado una revisión visual en navegador.
