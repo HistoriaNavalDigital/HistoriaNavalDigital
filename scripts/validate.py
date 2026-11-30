@@ -88,6 +88,24 @@ for name in ['ships','eras','nations','conflicts']:
         for row in data.get(name,[]):
             actual=sum(row['id'] in (s['conflicts'] if name=='conflicts' else (s.get('eraIds',[s['era']]) if name=='eras' else [s['nation']])) for s in ships)
             check(row.get('shipCount',actual)==actual,f'{name}/{row["id"]}: contador desactualizado')
+# Distinguish resource integrity from historical verification.
+from collections import Counter
+from datetime import date
+pending = [s for s in ships if s.get('image','').endswith('ship-pending.svg')]
+photos = [s for s in ships if s not in pending]
+for s in photos:
+    credit = s.get('imageCredit') or {}
+    check(all(credit.get(k) for k in ('author','license','source')), f'{s["id"]}: crédito fotográfico incompleto')
+for image, count in Counter(s['image'] for s in photos).items():
+    check(count == 1, f'Fotografía principal compartida entre buques: {image}')
+for s in ships:
+    for value in [s.get('commissioned'),s.get('decommissioned'),*[e.get('date') for e in s['serviceHistory']]]:
+        if value and re.fullmatch(r'\d{4}-\d{2}-\d{2}',value):
+            try: date.fromisoformat(value)
+            except ValueError: errors.append(f'{s["id"]}: fecha de calendario inválida {value}')
+print(f'Auditoría editorial: {len(pending)} fotografías pendientes de documentación.')
+for s in pending: print(f'  - {s["name"]} ({s["id"]})')
+print('La existencia de archivos y créditos no verifica la identidad histórica ni la licencia.')
 if errors:
     print('\n'.join(errors)); sys.exit(1)
 print(f'Validación correcta: {len(list(ROOT.glob("*.html")))} páginas, {len(ships)} buques, imágenes y relaciones internas.')
