@@ -13,12 +13,10 @@ const ShipDetailPage = {
 
     Features.loading(document.getElementById("ship-content"));
     try {
-      const [ship, multimedia, allShips] = await Promise.all([
-  DataLoader.getShip(shipId),
-  DataLoader.getMultimedia(),
-  DataLoader.getShips(),
-]);
-      const [battles,technology,collections,conflicts]=await Promise.all(["battles","technology","collections","conflicts"].map(n=>DataLoader.load(n+".json")));
+      const [ship, multimedia, allShips, battles, technology, collections, conflicts] = await Promise.all([
+        DataLoader.getShip(shipId), DataLoader.getMultimedia(), DataLoader.getShips(),
+        ...["battles","technology","collections","conflicts"].map(n=>DataLoader.load(n+".json"))
+      ]);
       this.relatedData={battles,technology,collections,conflicts};
       if (!ship) {
         document.getElementById("ship-content").innerHTML =
@@ -30,7 +28,7 @@ const ShipDetailPage = {
       document.querySelector('meta[name="description"]').content=ship.summary;
       document.querySelector('meta[property="og:title"]').content=document.title;
       document.querySelector('meta[property="og:description"]').content=ship.summary;
-      document.querySelector('meta[property="og:image"]').content=new URL(ship.image,location.href).href;
+      document.querySelector('meta[property="og:image"]').content=new URL(HND.getAssetPath(ship.image),location.href).href;
 
       const breadcrumbsEl = document.getElementById("breadcrumbs");
       if (breadcrumbsEl) {
@@ -121,7 +119,7 @@ const gallery=shipMedia.length?`<section class="content-section" id="galeria"><h
 
       <section class="content-section" id="especificaciones">
         <h2>Especificaciones técnicas</h2>
-        <p class="specs-caption">${Utils.escapeHtml(ship.specsNote||"Las características varían según la configuración y la fecha.")}</p><div class="specs-scroll"><table class="specs-table">
+        <p class="specs-caption">${Utils.escapeHtml(ship.specsNote||"Las características varían según la configuración y la fecha.")}</p><div class="specs-scroll" tabindex="0" role="region" aria-label="Tabla de especificaciones técnicas"><table class="specs-table">
           ${specsRows}
         </table></div><p class="glossary-help">Comprender las cifras: ${Archive.glossary("desplazamiento","desplazamiento")} · ${Archive.glossary("calado","calado")} · ${Archive.glossary("nudo","nudos")} · ${Archive.glossary("calibre","calibre")}</p>
       </section>
