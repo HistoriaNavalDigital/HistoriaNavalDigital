@@ -1,6 +1,6 @@
 # Historia Naval Digital
 
-Archivo estático de historia naval en español. HTML, CSS y JavaScript, con contenido organizado en JSON. Versión 0.4.
+Archivo estático de historia naval en español. HTML, CSS y JavaScript, con contenido organizado en JSON. Versión 0.6.
 
 ## Abrir en tu computadora
 
@@ -40,7 +40,7 @@ El sitio usa rutas relativas. Si se sirve dentro de otra carpeta, conserva junto
 
 ## Fuentes y límites editoriales
 
-Las referencias enlazadas provienen de NHHC, HMS Hood Association y documentación naval especializada. Las fotografías incorporadas incluyen metadatos de Wikimedia Commons. Se conservan los archivos originales de Bismarck y de las eras: su procedencia y licencia aún deben documentarse. La revisión histórica es parcial; las configuraciones técnicas cambian según la fecha. No todos los campos anteriores están contrastados. Las eras sin registros y los conflictos sin acontecimientos muestran su estado pendiente.
+Las referencias enlazadas provienen de NHHC, HMS Hood Association y documentación naval especializada. Las fotografías incorporadas incluyen metadatos de Wikimedia Commons. La procedencia de los recursos antiguos debe comprobarse individualmente; los créditos registrados no equivalen a una verificación visual independiente. La revisión histórica es parcial; las configuraciones técnicas cambian según la fecha. No todos los campos anteriores están contrastados. Las eras sin registros y los conflictos sin acontecimientos muestran su estado pendiente.
 
 ## Privacidad y servicios externos
 
@@ -74,3 +74,7 @@ El catálogo pagina doce registros y mantiene filtros, ordenación, favoritos y 
 ## Observatorio naval y actualización visual 0.5
 
 El observatorio cuenta registros del catálogo por nación, tipo y década de entrada en servicio; no representa el tamaño histórico de las flotas. Incluye filtros combinables y enlaces al catálogo. La portada destaca las herramientas existentes y conserva las secciones editoriales. Los estilos nuevos respetan el modo oscuro y el diseño adaptable.
+
+## Versión 0.6: estabilidad y auditoría
+
+Se corrigen estados de imágenes fallidas, textos alternativos de marcadores pendientes, fechas finales desconocidas y navegación desde el observatorio. Se incorpora este último al sitemap. La auditoría documental conserva los 80 registros y 82 recursos multimedia: 18 fichas todavía requieren fotografía verificada. Los cuatro PNG antiguos de eras superan 2 MB cada uno; no se sustituyen ni recomprimen sin comprobar su uso y procedencia. La revisión histórica individual, de licencias, enlaces externos y visual en navegador sigue pendiente. No se afirma que las fotografías estén verificadas únicamente porque existan sus archivos.

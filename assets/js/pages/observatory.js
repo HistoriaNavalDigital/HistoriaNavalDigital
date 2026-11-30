@@ -53,7 +53,7 @@ const Observatory = {
           grid.append(section);
         }
         results.append(grid);
-        const link=document.createElement("a");link.className="btn btn-primary";const q=new URLSearchParams();if(nation.value)q.set("nacion",nation.value);if(type.value)q.set("tipo",type.value);link.href="buques.html?"+q.toString();link.textContent="Explorar esta selección en el catálogo";results.append(link);
+        const link=document.createElement("a");link.className="btn btn-primary";const q=new URLSearchParams();if(nation.value)q.set("nacion",nation.value);if(type.value)q.set("tipo",type.value);link.href="buques.html?"+(q.toString()||"todos=1");link.textContent="Explorar esta selección en el catálogo";results.append(link);
       };
       nation.addEventListener("change",render);type.addEventListener("change",render);
       document.getElementById("obs-reset").addEventListener("click",()=>{nation.value="";type.value="";render();});

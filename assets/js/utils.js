@@ -5,7 +5,7 @@ const Utils = {
   escapeHtml(text) {
     const div = document.createElement("div");
     div.textContent = text;
-    return div.innerHTML;
+    return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   },
 
   formatDate(dateStr) {
@@ -109,7 +109,7 @@ const Utils = {
           <h3 class="card-title">${this.escapeHtml(ship.name)}</h3>
           <p class="card-class">${this.escapeHtml(ship.className || 'Clase pendiente de documentar')}</p>
           <p class="card-text">${this.escapeHtml(ship.summary)}</p>
-          <dl class="card-facts"><div><dt>Servicio</dt><dd>${this.formatYear(ship.commissioned)}–${this.formatYear(ship.decommissioned)||'actualidad'}</dd></div><div><dt>Velocidad</dt><dd>${this.escapeHtml(ship.specs.velocidad||'Sin dato')}</dd></div></dl>
+          <dl class="card-facts"><div><dt>Servicio</dt><dd>${this.formatYear(ship.commissioned)}–${ship.decommissioned?this.formatYear(ship.decommissioned):ship.status==='activo'?'actualidad':'sin fecha'}</dd></div><div><dt>Velocidad</dt><dd>${this.escapeHtml(ship.specs.velocidad||'Sin dato')}</dd></div></dl>
           <span class="card-read">Explorar ficha <span aria-hidden="true">↗</span></span>
         </div>
       </a>
