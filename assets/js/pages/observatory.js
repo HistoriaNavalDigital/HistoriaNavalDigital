@@ -22,7 +22,7 @@ const Observatory = {
     Features.loading(results);
     try {
       const ships = await DataLoader.getShips();
-      const fill = (select, groups) => groups.sort((a,b)=>a.label.localeCompare(b.label,"es")).forEach(g=>select.add(new Option(g.label,g.id)));
+      const fill = (select, groups) => groups.sort((a,b)=>a.label.localeCompare(b.label,"es")).forEach(g=>{const option=document.createElement('option');option.setAttribute('value',g.id);option.textContent=g.label;select.append(option);});
       fill(nation,this.group(ships,s=>s.nation,s=>s.nationName));
       fill(type,this.group(ships,s=>s.type,s=>s.typeName));
       const render = () => {
